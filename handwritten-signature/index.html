@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handwritten Signature Generator — Create Your Handwritten Signature</title>
+<meta name="description" content="Create a handwritten signature that looks like real ink on paper. Choose flowing cursive fonts, adjust slant and spacing, and download a transparent PNG free.">
+<link rel="canonical" href="https://huain12.github.io/signature-maker/handwritten-signature/">
+<meta property="og:title" content="Handwritten Signature Generator — Create Your Handwritten Signature">
+<meta property="og:description" content="Create a handwritten signature that looks like real ink on paper. Choose flowing cursive fonts, adjust slant and spacing, and download a transparent PNG free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/signature-maker/handwritten-signature/">
+<meta property="og:site_name" content="Signature Generator Pro">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/x-icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;500;600;700&family=Allura&family=Sacramento&family=Alex+Brush&family=Tangerine:wght@400;700&family=Parisienne&family=Herr+Von+Muellerhoff&family=Monsieur+La+Doulaise&family=Pinyon+Script&family=Rouge+Script&family=Italianno&family=Meddon&family=Meow+Script&family=Ms+Madi&family=Whisper&family=WindSong:wght@400;500&family=Homemade+Apple&family=Caveat:wght@400;500;600;700&family=Shadows+Into+Light&family=La+Belle+Aurore&family=Satisfy&family=Yellowtail&family=Pacifico&family=Courgette&family=Cookie&family=Marck+Script&family=Kristi&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+<a class="logo" href="../index.html"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28c8-1 20-8 24-20-1 10-8 18-16 20l-8 0z M20 6l6 2-3 8-6-2z"/></svg><span>Signature <strong>Generator Pro</strong></span></a>
+<nav id="main-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../signature-maker/index.html">Signature Maker</a><a href="../handwritten-signature/index.html">Handwritten</a><a href="../cursive-signature/index.html">Cursive</a><a href="../professional-signature/index.html">Professional</a><a href="../draw-signature/index.html">Draw Signature</a><a href="../about.html">About</a></nav>
+<div class="header-actions"><button id="theme-toggle" aria-label="Toggle dark mode">🌙</button><button id="nav-toggle" aria-label="Open menu">☰</button></div>
+</div></header>
+
+<main>
+<nav class="breadcrumbs container" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <span aria-current="page">Handwritten Signature Generator</span></nav>
+<section class="page-hero"><div class="container">
+<h1>Handwritten Signature Generator</h1>
+<p class="page-intro">A handwritten signature has a warmth that typed text never will. The slight unevenness of the letters, the sweep of a loop, the way one letter flows into the next — these are the marks of a pen moving across paper, and t</p>
+</div></section>
+<section class="page-content"><div class="container">
+<h2>About handwritten signature generator</h2>
+<p>A handwritten signature has a warmth that typed text never will. The slight unevenness of the letters, the sweep of a loop, the way one letter flows into the next — these are the marks of a pen moving across paper, and they make a signature feel personal even when it is made on a screen. This generator recreates that feeling with fonts drawn from real handwriting, so your signature looks like you wrote it by hand, not like a computer printed it.</p><p>The key to a convincing handwritten look is the font. Cursive fonts such as Dancing Script, Allura and Great Vibes join their letters together the way real handwriting does, while print-style fonts such as Caveat and Shadows Into Light look like quick, natural handwriting with a casual rhythm. Homemade Apple and La Belle Aurore sit in between — neat enough to read, loose enough to feel human. Try a few fonts with your own name before deciding; the same font can look completely different on a short name than on a long one.</p><p>Small adjustments make a big difference to realism. A gentle forward slant mimics the natural lean of handwriting, and a little extra letter spacing keeps joined-up letters from blurring together. The underline decoration works like the flourish many people add at the end of a real signature, and the swash adds a longer sweep that extends past the last letter. Keep the thickness moderate: very thin lines can look faint, very thick lines can look like a marker rather than a pen.</p><p>Think about how you would actually sign your name. Most people do not write every letter of their full name — they emphasize the first letters and let the rest flow quickly. If that sounds like you, try the initials category, which builds a signature from your initials in an elegant script. Or shorten a long middle name to an initial and let the first and last names carry the design. The generator handles any name you type, so experiment with different versions of your name until one feels natural.</p><p>Use your handwritten signature anywhere a personal touch helps: at the end of emails, on greeting cards, on invoices, on your website or in a document. The transparent PNG is the best choice for most of these, because it blends into any background. And if you want a truly hand-drawn result rather than a font-based one, the draw tool lets you sign with your mouse, finger or stylus and save exactly what you drew.</p>
+</div></section>
+<section id="generator" class="generator-section" data-default-category="cursive">
+<div class="container">
+<h2>Generate your signature</h2>
+<div class="name-row">
+<label for="name-input">Your name</label>
+<input type="text" id="name-input" placeholder="Type your name, e.g. John Doe" autocomplete="name" maxlength="60">
+<button type="button" id="generate-btn" class="btn btn-primary">Generate</button>
+<button type="button" id="clear-btn" class="btn btn-outline">Clear</button>
+<button type="button" id="random-btn" class="btn btn-outline">Random style</button>
+<button type="button" id="copy-name-btn" class="btn btn-outline">Copy name</button>
+</div>
+<div id="category-filters" role="group" aria-label="Signature style categories"><button type="button" class="category-btn active" data-category="all">All</button><button type="button" class="category-btn" data-category="elegant">Elegant</button><button type="button" class="category-btn" data-category="professional">Professional</button><button type="button" class="category-btn" data-category="cursive">Cursive</button><button type="button" class="category-btn" data-category="modern">Modern</button><button type="button" class="category-btn" data-category="minimal">Minimal</button><button type="button" class="category-btn" data-category="artistic">Artistic</button><button type="button" class="category-btn" data-category="luxury">Luxury</button><button type="button" class="category-btn" data-category="bold">Bold</button><button type="button" class="category-btn" data-category="feminine">Feminine-style</button><button type="button" class="category-btn" data-category="masculine">Masculine-style</button><button type="button" class="category-btn" data-category="initials">Initial-based</button><button type="button" class="category-btn" data-category="simple">Simple</button></div>
+<p id="styles-count" aria-live="polite">1008 styles</p>
+<div id="styles-grid" class="styles-grid"></div>
+<div class="load-more-wrap"><button type="button" id="load-more-btn" class="btn btn-primary">Load more styles</button></div>
+<h3>Your favorites</h3>
+<div id="favorites-grid" class="styles-grid"></div>
+<p id="favorites-empty">No favorites yet. Tap the heart on any style to save it here.</p>
+<h3>Recently viewed</h3>
+<div id="recent-grid" class="styles-grid"></div>
+</div>
+</section>
+
+<div class="ad-placeholder" data-ad-slot="landing-mid" aria-label="Advertisement placeholder"><span>Advertisement</span></div>
+<section id="editor" class="editor-section">
+<div class="container">
+<h2>Customize your signature</h2>
+<p id="selected-style-name">No style selected yet — pick a style above to customize it here.</p>
+<div id="selected-preview-wrap"><canvas id="preview-canvas" width="900" height="300" aria-label="Signature preview"></canvas></div>
+<div class="editor-controls">
+<div class="control"><label for="font-select">Font</label><select id="font-select"><option value="Great Vibes">Great Vibes</option><option value="Dancing Script">Dancing Script</option><option value="Allura">Allura</option><option value="Sacramento">Sacramento</option><option value="Alex Brush">Alex Brush</option><option value="Tangerine">Tangerine</option><option value="Parisienne">Parisienne</option><option value="Herr Von Muellerhoff">Herr Von Muellerhoff</option><option value="Monsieur La Doulaise">Monsieur La Doulaise</option><option value="Pinyon Script">Pinyon Script</option><option value="Rouge Script">Rouge Script</option><option value="Italianno">Italianno</option><option value="Meddon">Meddon</option><option value="Meow Script">Meow Script</option><option value="Ms Madi">Ms Madi</option><option value="Whisper">Whisper</option><option value="WindSong">WindSong</option><option value="Homemade Apple">Homemade Apple</option><option value="Caveat">Caveat</option><option value="Shadows Into Light">Shadows Into Light</option><option value="La Belle Aurore">La Belle Aurore</option><option value="Satisfy">Satisfy</option><option value="Yellowtail">Yellowtail</option><option value="Pacifico">Pacifico</option><option value="Courgette">Courgette</option><option value="Cookie">Cookie</option><option value="Marck Script">Marck Script</option><option value="Kristi">Kristi</option></select></div>
+<div class="control"><label for="size-range">Font size <span id="size-value">64</span>px</label><input type="range" id="size-range" min="24" max="140" value="64"></div>
+<div class="control"><label for="color-picker">Signature color</label><input type="color" id="color-picker" value="#1a1a2e"></div>
+<div class="control"><label for="bg-color-picker">Background color</label><input type="color" id="bg-color-picker" value="#ffffff"></div>
+<div class="control"><label for="transparent-toggle"><input type="checkbox" id="transparent-toggle" checked> Transparent background</label></div>
+<div class="control"><label for="width-range">Canvas width <span id="width-value">1200</span>px</label><input type="range" id="width-range" min="400" max="2400" step="100" value="1200"></div>
+<div class="control"><label for="height-range">Canvas height <span id="height-value">600</span>px</label><input type="range" id="height-range" min="200" max="1200" step="50" value="600"></div>
+<div class="control"><label for="spacing-range">Letter spacing <span id="spacing-value">2</span>px</label><input type="range" id="spacing-range" min="0" max="12" value="2"></div>
+<div class="control"><label for="slant-range">Slant <span id="slant-value">-2</span>&deg;</label><input type="range" id="slant-range" min="-10" max="10" value="-2"></div>
+<div class="control"><label for="thickness-range">Line thickness <span id="thickness-value">2</span>px</label><input type="range" id="thickness-range" min="1" max="6" value="2"></div>
+<div class="control"><label for="align-select">Alignment</label><select id="align-select"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div>
+<div class="control editor-actions">
+<button type="button" id="undo-btn" class="btn btn-outline">Undo</button>
+<button type="button" id="redo-btn" class="btn btn-outline">Redo</button>
+<button type="button" id="reset-btn" class="btn btn-outline">Reset</button>
+<button type="button" id="randomize-btn" class="btn btn-primary">Randomize</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="export" class="export-section">
+<div class="container">
+<h2>Download your signature</h2>
+<div class="export-controls">
+<div class="control"><label for="export-width">Width (px)</label><input type="number" id="export-width" value="1200" min="200" max="4000" step="100"></div>
+<div class="control"><label for="export-height">Height (px)</label><input type="number" id="export-height" value="600" min="100" max="2000" step="50"></div>
+<div class="control"><label for="export-filename">File name</label><input type="text" id="export-filename" value="my-signature" maxlength="80"></div>
+</div>
+<div class="export-buttons">
+<button type="button" id="download-png" class="btn btn-primary">Download PNG (transparent)</button>
+<button type="button" id="download-png-bg" class="btn btn-outline">Download PNG (with background)</button>
+<button type="button" id="download-jpg" class="btn btn-outline">Download JPG</button>
+<button type="button" id="download-svg" class="btn btn-outline">Download SVG</button>
+</div>
+<p class="export-note">PNG downloads are rendered at twice the chosen size for crisp, high-resolution results.</p>
+</div>
+</section>
+
+
+<section class="how-to"><div class="container">
+<h2>How it works</h2>
+<ol class="steps"><li><strong>Step 1:</strong> Type your name in the box above.</li><li><strong>Step 2:</strong> Browse the styles or filter by category to narrow the choice.</li><li><strong>Step 3:</strong> Select a style to load it into the editor.</li><li><strong>Step 4:</strong> Customize the font, size, color, slant and spacing until it looks right.</li><li><strong>Step 5:</strong> Download your signature as a transparent PNG, JPG or SVG.</li></ol>
+</div></section>
+
+<section class="faq"><div class="container">
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>Will my signature look handwritten?</h3><p>Yes. The fonts are based on real handwriting styles, and you can adjust slant, spacing and thickness to make the result feel natural.</p></div><div class="faq-item"><h3>Which font looks most like real handwriting?</h3><p>Caveat and Shadows Into Light look like casual handwriting, while Dancing Script and Allura look like flowing cursive. Try a few with your own name.</p></div><div class="faq-item"><h3>Can I draw my own signature instead?</h3><p>Yes. The Draw Signature tool lets you sign with your mouse, finger or stylus and save exactly what you drew.</p></div><div class="faq-item"><h3>What file format is best?</h3><p>A transparent PNG is best for most uses because it works on any background without a white box around it.</p></div>
+</div></section>
+
+<section class="related-tools"><div class="container">
+<h2>Related signature tools</h2>
+<ul class="tool-list"><li><a href="../signature-maker/index.html">Signature Maker</a></li><li><a href="../free-signature-generator/index.html">Free Signature Generator</a></li><li><a href="../cursive-signature/index.html">Cursive Signature</a></li><li><a href="../name-signature-generator/index.html">Name Signature Generator</a></li><li><a href="../professional-signature/index.html">Professional Signature</a></li><li><a href="../draw-signature/index.html">Draw Signature</a></li><li><a href="../stylish-signature/index.html">Stylish Signature</a></li><li><a href="../signature-generator-for-documents/index.html">Signature Generator for Documents</a></li></ul>
+</div></section>
+
+</main>
+<footer class="site-footer"><div class="container footer-inner">
+<div class="footer-col"><h2>Signature Generator Pro</h2><p>Your signatures are created in your browser. Nothing is uploaded to any server.</p></div>
+<div class="footer-col"><h2>Pages</h2><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy Policy</a><a href="../terms.html">Terms</a><a href="../disclaimer.html">Disclaimer</a><a href="../cookie-policy.html">Cookie Policy</a></div>
+<div class="footer-col"><h2>Signature Tools</h2><a href="../signature-maker/index.html">Signature Maker</a><a href="../free-signature-generator/index.html">Free Signature Generator</a><a href="../handwritten-signature/index.html">Handwritten Signature</a><a href="../cursive-signature/index.html">Cursive Signature</a><a href="../name-signature-generator/index.html">Name Signature Generator</a><a href="../professional-signature/index.html">Professional Signature</a><a href="../draw-signature/index.html">Draw Signature</a><a href="../stylish-signature/index.html">Stylish Signature</a><a href="../signature-generator-for-documents/index.html">Signature Generator for Documents</a></div>
+</div>
+<div class="container footer-bottom"><p>© <span id="year"></span> Signature Generator Pro</p><button id="clear-data-btn" class="btn btn-outline btn-sm">Clear my saved data</button></div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="../js/common.js"></script>
+<script src="../js/generator.js"></script>
+<script src="../js/editor.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/export.js"></script>
+</body>
+</html>
