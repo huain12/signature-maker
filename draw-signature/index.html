@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Draw Signature Online — Free Hand-Drawn Signature Maker</title>
+<meta name="description" content="Draw your signature online with your mouse, trackpad or finger. Free hand-drawn signature maker with pen size and color controls — save your drawing as a PNG.">
+<link rel="canonical" href="https://huain12.github.io/signature-maker/draw-signature/">
+<meta property="og:title" content="Draw Signature Online — Free Hand-Drawn Signature Maker">
+<meta property="og:description" content="Draw your signature online with your mouse, trackpad or finger. Free hand-drawn signature maker with pen size and color controls — save your drawing as a PNG.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/signature-maker/draw-signature/">
+<meta property="og:site_name" content="Signature Generator Pro">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/x-icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;500;600;700&family=Allura&family=Sacramento&family=Alex+Brush&family=Tangerine:wght@400;700&family=Parisienne&family=Herr+Von+Muellerhoff&family=Monsieur+La+Doulaise&family=Pinyon+Script&family=Rouge+Script&family=Italianno&family=Meddon&family=Meow+Script&family=Ms+Madi&family=Whisper&family=WindSong:wght@400;500&family=Homemade+Apple&family=Caveat:wght@400;500;600;700&family=Shadows+Into+Light&family=La+Belle+Aurore&family=Satisfy&family=Yellowtail&family=Pacifico&family=Courgette&family=Cookie&family=Marck+Script&family=Kristi&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+<a class="logo" href="../index.html"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28c8-1 20-8 24-20-1 10-8 18-16 20l-8 0z M20 6l6 2-3 8-6-2z"/></svg><span>Signature <strong>Generator Pro</strong></span></a>
+<nav id="main-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../signature-maker/index.html">Signature Maker</a><a href="../handwritten-signature/index.html">Handwritten</a><a href="../cursive-signature/index.html">Cursive</a><a href="../professional-signature/index.html">Professional</a><a href="../draw-signature/index.html">Draw Signature</a><a href="../about.html">About</a></nav>
+<div class="header-actions"><button id="theme-toggle" aria-label="Toggle dark mode">🌙</button><button id="nav-toggle" aria-label="Open menu">☰</button></div>
+</div></header>
+
+<main>
+<nav class="breadcrumbs container" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <span aria-current="page">Draw Your Signature Online</span></nav>
+<section class="page-hero"><div class="container">
+<h1>Draw Your Signature Online</h1>
+<p class="page-intro">Sometimes a font-based signature is not enough — you want the signature that is actually yours, drawn by your own hand. That is what this page is for. Use your mouse, trackpad, finger or stylus to sign in the box below, </p>
+</div></section>
+<section id="draw" class="draw-section">
+<div class="container">
+<h2>Draw your signature</h2>
+<p>Draw with your mouse, trackpad, finger or stylus. Your drawing stays on your device.</p>
+<div class="draw-wrap"><canvas id="draw-canvas" width="900" height="320" style="touch-action:none" aria-label="Draw your signature here"></canvas></div>
+<div class="draw-controls">
+<div class="control"><label for="pen-size">Pen size <span id="pen-size-value">3</span>px</label><input type="range" id="pen-size" min="1" max="12" value="3"></div>
+<div class="control"><label for="pen-color">Pen color</label><input type="color" id="pen-color" value="#1a1a2e"></div>
+<button type="button" id="pen-btn" class="btn btn-primary">Pen</button>
+<button type="button" id="eraser-btn" class="btn btn-outline">Eraser</button>
+<button type="button" id="draw-undo" class="btn btn-outline">Undo</button>
+<button type="button" id="draw-redo" class="btn btn-outline">Redo</button>
+<button type="button" id="draw-clear" class="btn btn-outline">Clear</button>
+<button type="button" id="draw-save" class="btn btn-primary">Save as PNG</button>
+</div>
+</div>
+</section>
+<section class="page-content"><div class="container">
+<h2>About drawing your signature online</h2>
+<p>Sometimes a font-based signature is not enough — you want the signature that is actually yours, drawn by your own hand. That is what this page is for. Use your mouse, trackpad, finger or stylus to sign in the box below, exactly as you would sign a piece of paper. The tool captures your strokes and saves them as a transparent PNG you can use anywhere.</p><p>Drawing on a screen feels different from drawing on paper, so take a moment to get comfortable. If you are using a mouse, rest your wrist and move from the elbow rather than the fingers — small, tight mouse movements make shaky lines. On a touchscreen, a stylus gives the most control, but a finger works well too; draw a little larger than you think you need, because a bigger drawing stays smoother when it is scaled down. The pen size control lets you match the line to your style: thin for a fine pen, thicker for a bold marker feel.</p><p>Do not worry if your first attempt is not perfect. Real signatures are rarely perfect on the first try, and this tool is built for retries: the undo button steps back one stroke at a time, and clear wipes the canvas so you can start again. Sign a few times and compare — the second or third attempt is usually the most natural, once your hand has warmed up. If a particular letter keeps going wrong, slow down just for that letter and let the rest flow at your normal speed.</p><p>A few habits help a drawn signature look good at any size. Keep the whole signature on one line rather than drifting upward or downward, and leave a little space around the edges so nothing is cut off when the image is saved. Try to keep your letters roughly the same height, and add one finishing gesture — an underline or a sweep — only if it comes naturally. The eraser lets you fix a single stray mark without losing the whole drawing.</p><p>When you are happy with your drawing, save it as a PNG with the Save button. The file has a transparent background, so it works on emails, documents, photos and websites without a white box. If you would rather start from a font-based design, the generator below offers 1,008 styles you can customize and download instead — and you can always come back and draw over a printed version of a generated style for practice.</p>
+</div></section>
+<section id="generator" class="generator-section">
+<div class="container">
+<h2>Generate your signature</h2>
+<div class="name-row">
+<label for="name-input">Your name</label>
+<input type="text" id="name-input" placeholder="Type your name, e.g. John Doe" autocomplete="name" maxlength="60">
+<button type="button" id="generate-btn" class="btn btn-primary">Generate</button>
+<button type="button" id="clear-btn" class="btn btn-outline">Clear</button>
+<button type="button" id="random-btn" class="btn btn-outline">Random style</button>
+<button type="button" id="copy-name-btn" class="btn btn-outline">Copy name</button>
+</div>
+<div id="category-filters" role="group" aria-label="Signature style categories"><button type="button" class="category-btn active" data-category="all">All</button><button type="button" class="category-btn" data-category="elegant">Elegant</button><button type="button" class="category-btn" data-category="professional">Professional</button><button type="button" class="category-btn" data-category="cursive">Cursive</button><button type="button" class="category-btn" data-category="modern">Modern</button><button type="button" class="category-btn" data-category="minimal">Minimal</button><button type="button" class="category-btn" data-category="artistic">Artistic</button><button type="button" class="category-btn" data-category="luxury">Luxury</button><button type="button" class="category-btn" data-category="bold">Bold</button><button type="button" class="category-btn" data-category="feminine">Feminine-style</button><button type="button" class="category-btn" data-category="masculine">Masculine-style</button><button type="button" class="category-btn" data-category="initials">Initial-based</button><button type="button" class="category-btn" data-category="simple">Simple</button></div>
+<p id="styles-count" aria-live="polite">1008 styles</p>
+<div id="styles-grid" class="styles-grid"></div>
+<div class="load-more-wrap"><button type="button" id="load-more-btn" class="btn btn-primary">Load more styles</button></div>
+<h3>Your favorites</h3>
+<div id="favorites-grid" class="styles-grid"></div>
+<p id="favorites-empty">No favorites yet. Tap the heart on any style to save it here.</p>
+<h3>Recently viewed</h3>
+<div id="recent-grid" class="styles-grid"></div>
+</div>
+</section>
+
+<div class="ad-placeholder" data-ad-slot="landing-mid" aria-label="Advertisement placeholder"><span>Advertisement</span></div>
+<section id="editor" class="editor-section">
+<div class="container">
+<h2>Customize your signature</h2>
+<p id="selected-style-name">No style selected yet — pick a style above to customize it here.</p>
+<div id="selected-preview-wrap"><canvas id="preview-canvas" width="900" height="300" aria-label="Signature preview"></canvas></div>
+<div class="editor-controls">
+<div class="control"><label for="font-select">Font</label><select id="font-select"><option value="Great Vibes">Great Vibes</option><option value="Dancing Script">Dancing Script</option><option value="Allura">Allura</option><option value="Sacramento">Sacramento</option><option value="Alex Brush">Alex Brush</option><option value="Tangerine">Tangerine</option><option value="Parisienne">Parisienne</option><option value="Herr Von Muellerhoff">Herr Von Muellerhoff</option><option value="Monsieur La Doulaise">Monsieur La Doulaise</option><option value="Pinyon Script">Pinyon Script</option><option value="Rouge Script">Rouge Script</option><option value="Italianno">Italianno</option><option value="Meddon">Meddon</option><option value="Meow Script">Meow Script</option><option value="Ms Madi">Ms Madi</option><option value="Whisper">Whisper</option><option value="WindSong">WindSong</option><option value="Homemade Apple">Homemade Apple</option><option value="Caveat">Caveat</option><option value="Shadows Into Light">Shadows Into Light</option><option value="La Belle Aurore">La Belle Aurore</option><option value="Satisfy">Satisfy</option><option value="Yellowtail">Yellowtail</option><option value="Pacifico">Pacifico</option><option value="Courgette">Courgette</option><option value="Cookie">Cookie</option><option value="Marck Script">Marck Script</option><option value="Kristi">Kristi</option></select></div>
+<div class="control"><label for="size-range">Font size <span id="size-value">64</span>px</label><input type="range" id="size-range" min="24" max="140" value="64"></div>
+<div class="control"><label for="color-picker">Signature color</label><input type="color" id="color-picker" value="#1a1a2e"></div>
+<div class="control"><label for="bg-color-picker">Background color</label><input type="color" id="bg-color-picker" value="#ffffff"></div>
+<div class="control"><label for="transparent-toggle"><input type="checkbox" id="transparent-toggle" checked> Transparent background</label></div>
+<div class="control"><label for="width-range">Canvas width <span id="width-value">1200</span>px</label><input type="range" id="width-range" min="400" max="2400" step="100" value="1200"></div>
+<div class="control"><label for="height-range">Canvas height <span id="height-value">600</span>px</label><input type="range" id="height-range" min="200" max="1200" step="50" value="600"></div>
+<div class="control"><label for="spacing-range">Letter spacing <span id="spacing-value">2</span>px</label><input type="range" id="spacing-range" min="0" max="12" value="2"></div>
+<div class="control"><label for="slant-range">Slant <span id="slant-value">-2</span>&deg;</label><input type="range" id="slant-range" min="-10" max="10" value="-2"></div>
+<div class="control"><label for="thickness-range">Line thickness <span id="thickness-value">2</span>px</label><input type="range" id="thickness-range" min="1" max="6" value="2"></div>
+<div class="control"><label for="align-select">Alignment</label><select id="align-select"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div>
+<div class="control editor-actions">
+<button type="button" id="undo-btn" class="btn btn-outline">Undo</button>
+<button type="button" id="redo-btn" class="btn btn-outline">Redo</button>
+<button type="button" id="reset-btn" class="btn btn-outline">Reset</button>
+<button type="button" id="randomize-btn" class="btn btn-primary">Randomize</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="export" class="export-section">
+<div class="container">
+<h2>Download your signature</h2>
+<div class="export-controls">
+<div class="control"><label for="export-width">Width (px)</label><input type="number" id="export-width" value="1200" min="200" max="4000" step="100"></div>
+<div class="control"><label for="export-height">Height (px)</label><input type="number" id="export-height" value="600" min="100" max="2000" step="50"></div>
+<div class="control"><label for="export-filename">File name</label><input type="text" id="export-filename" value="my-signature" maxlength="80"></div>
+</div>
+<div class="export-buttons">
+<button type="button" id="download-png" class="btn btn-primary">Download PNG (transparent)</button>
+<button type="button" id="download-png-bg" class="btn btn-outline">Download PNG (with background)</button>
+<button type="button" id="download-jpg" class="btn btn-outline">Download JPG</button>
+<button type="button" id="download-svg" class="btn btn-outline">Download SVG</button>
+</div>
+<p class="export-note">PNG downloads are rendered at twice the chosen size for crisp, high-resolution results.</p>
+</div>
+</section>
+
+
+<section class="how-to"><div class="container">
+<h2>How it works</h2>
+<ol class="steps"><li><strong>Step 1:</strong> Draw your signature in the canvas box using your mouse, finger or stylus.</li><li><strong>Step 2:</strong> Use undo or the eraser to fix any stroke you do not like.</li><li><strong>Step 3:</strong> Adjust the pen size and color until the lines look right.</li><li><strong>Step 4:</strong> Save your drawing as a transparent PNG with the Save button.</li><li><strong>Step 5:</strong> Or scroll down to the generator to create a font-based signature instead.</li></ol>
+</div></section>
+
+<section class="faq"><div class="container">
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>Can I draw with my finger on a phone or tablet?</h3><p>Yes. The drawing canvas supports touch, so you can sign with your finger or a stylus as well as a mouse.</p></div><div class="faq-item"><h3>My drawing looks shaky. Any tips?</h3><p>Draw a little larger than usual, move slowly, and try again a few times — the second or third attempt is usually the smoothest.</p></div><div class="faq-item"><h3>Can I undo a mistake without starting over?</h3><p>Yes. The undo button steps back one stroke at a time, and the eraser removes a single mark.</p></div><div class="faq-item"><h3>What format is my drawing saved in?</h3><p>A transparent PNG, so it works on emails, documents and photos without a white background.</p></div>
+</div></section>
+
+<section class="related-tools"><div class="container">
+<h2>Related signature tools</h2>
+<ul class="tool-list"><li><a href="../signature-maker/index.html">Signature Maker</a></li><li><a href="../free-signature-generator/index.html">Free Signature Generator</a></li><li><a href="../handwritten-signature/index.html">Handwritten Signature</a></li><li><a href="../cursive-signature/index.html">Cursive Signature</a></li><li><a href="../name-signature-generator/index.html">Name Signature Generator</a></li><li><a href="../professional-signature/index.html">Professional Signature</a></li><li><a href="../stylish-signature/index.html">Stylish Signature</a></li><li><a href="../signature-generator-for-documents/index.html">Signature Generator for Documents</a></li></ul>
+</div></section>
+
+</main>
+<footer class="site-footer"><div class="container footer-inner">
+<div class="footer-col"><h2>Signature Generator Pro</h2><p>Your signatures are created in your browser. Nothing is uploaded to any server.</p></div>
+<div class="footer-col"><h2>Pages</h2><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy-policy.html">Privacy Policy</a><a href="../terms.html">Terms</a><a href="../disclaimer.html">Disclaimer</a><a href="../cookie-policy.html">Cookie Policy</a></div>
+<div class="footer-col"><h2>Signature Tools</h2><a href="../signature-maker/index.html">Signature Maker</a><a href="../free-signature-generator/index.html">Free Signature Generator</a><a href="../handwritten-signature/index.html">Handwritten Signature</a><a href="../cursive-signature/index.html">Cursive Signature</a><a href="../name-signature-generator/index.html">Name Signature Generator</a><a href="../professional-signature/index.html">Professional Signature</a><a href="../draw-signature/index.html">Draw Signature</a><a href="../stylish-signature/index.html">Stylish Signature</a><a href="../signature-generator-for-documents/index.html">Signature Generator for Documents</a></div>
+</div>
+<div class="container footer-bottom"><p>© <span id="year"></span> Signature Generator Pro</p><button id="clear-data-btn" class="btn btn-outline btn-sm">Clear my saved data</button></div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="../js/common.js"></script>
+<script src="../js/generator.js"></script>
+<script src="../js/editor.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/export.js"></script>
+</body>
+</html>
