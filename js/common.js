@@ -107,7 +107,35 @@
       btn.setAttribute('aria-label',
         (t === 'dark') ? 'Switch to light mode' : 'Switch to dark mode');
     }
+    syncCanvasBackgrounds(t);
   };
+
+  /* Dark-mode canvas paper: the default ink (#1a1a2e) is nearly invisible
+     on the dark theme surface, so in dark mode the preview and draw
+     canvases get a light "paper" backdrop (same light checkerboard the
+     preview already uses in light mode). Presentation-only inline style:
+     exported PNG/JPG/SVG bitmaps are drawn on separate canvases and are
+     byte-for-byte unaffected, and the draw-save PNG keeps its transparent
+     background. In light mode the inline styles are cleared so the
+     stylesheet rules apply again. */
+  function syncCanvasBackgrounds(theme) {
+    var preview = document.getElementById('preview-canvas');
+    if (preview) {
+      if (theme === 'dark') {
+        preview.style.backgroundColor = '#ffffff';
+        preview.style.backgroundImage =
+          'linear-gradient(45deg, #eef0f7 25%, transparent 25%),' +
+          'linear-gradient(-45deg, #eef0f7 25%, transparent 25%),' +
+          'linear-gradient(45deg, transparent 75%, #eef0f7 75%),' +
+          'linear-gradient(-45deg, transparent 75%, #eef0f7 75%)';
+      } else {
+        preview.style.backgroundColor = '';
+        preview.style.backgroundImage = '';
+      }
+    }
+    var draw = document.getElementById('draw-canvas');
+    if (draw) draw.style.background = (theme === 'dark') ? '#ffffff' : '';
+  }
 
   SGP.toggleTheme = function () {
     var next = (SGP.getTheme() === 'dark') ? 'light' : 'dark';

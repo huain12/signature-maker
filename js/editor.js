@@ -10,14 +10,14 @@
 
   var DEFAULTS = {
     font: 'Great Vibes',
-    size: 64,
+    size: 48,
     color: '#1a1a2e',
     bgColor: '#ffffff',
     transparent: true,
     width: 600,
     height: 200,
     spacing: 0,
-    slant: 0,
+    slant: -6,
     thickness: 2,
     align: 'center',
     decoration: 'none'
@@ -28,6 +28,12 @@
   var undoStack = [];
   var redoStack = [];
   var MAX_HISTORY = 50;
+  /* Set while one user gesture (slider drag, color-pick, select) is in
+     progress. The first 'input' of the gesture snapshots the PRE-change
+     state; the trailing 'change' only clears the flag. Without this, the
+     'input' handler would already have mutated editorState before the
+     'change' handler pushed its snapshot, making Undo a no-op. */
+  var gestureSnapshotTaken = false;
 
   function cloneState(s) {
     var out = {};
@@ -211,20 +217,23 @@
     var st = SGP.editorState;
     setValue('font-select', st.font);
     setValue('size-range', st.size);
-    setLabel('size-value', st.size + 'px');
+    /* The HTML labels already carry the literal unit after each span
+       ("64</span>px", "-2</span>&deg;"), so the span gets the bare
+       number only — appending the unit here rendered "48pxpx" / "-6°°". */
+    setLabel('size-value', st.size);
     setValue('color-picker', st.color);
     setValue('bg-color-picker', st.bgColor);
     setValue('transparent-toggle', st.transparent);
     setValue('width-range', st.width);
-    setLabel('width-value', st.width + 'px');
+    setLabel('width-value', st.width);
     setValue('height-range', st.height);
-    setLabel('height-value', st.height + 'px');
+    setLabel('height-value', st.height);
     setValue('spacing-range', st.spacing);
-    setLabel('spacing-value', st.spacing + 'px');
+    setLabel('spacing-value', st.spacing);
     setValue('slant-range', st.slant);
-    setLabel('slant-value', st.slant + '°');
+    setLabel('slant-value', st.slant);
     setValue('thickness-range', st.thickness);
-    setLabel('thickness-value', st.thickness + 'px');
+    setLabel('thickness-value', st.thickness);
     setValue('align-select', st.align);
     var bg = document.getElementById('bg-color-picker');
     if (bg) bg.disabled = !!st.transparent;
@@ -294,19 +303,27 @@
       SGP.editorState.decoration = SGP.currentStyle.decoration || 'none';
     }
 
-    /* Live-update handlers: 'input' redraws immediately; 'change' also
-       records an undo snapshot so dragging a slider stays one step. */
+    /* Live-update handlers: 'input' redraws immediately and snapshots the
+       pre-gesture state exactly once per gesture; 'change' ends the
+       gesture (and snapshots only if no 'input' preceded it, e.g. a
+       control that fires 'change' alone). Dragging a slider stays one
+       undo step. */
     var liveIds = ['font-select', 'size-range', 'color-picker', 'bg-color-picker',
       'transparent-toggle', 'width-range', 'height-range', 'spacing-range',
       'slant-range', 'thickness-range', 'align-select'];
     liveIds.forEach(function (id) {
       bindLive(id, 'input', function () {
+        if (!gestureSnapshotTaken) {
+          pushUndo();
+          gestureSnapshotTaken = true;
+        }
         readControlsIntoState();
         syncControlsFromState();
         SGP.renderPreview();
       });
       bindLive(id, 'change', function () {
-        pushUndo();
+        if (!gestureSnapshotTaken) pushUndo();
+        gestureSnapshotTaken = false;
         readControlsIntoState();
         syncControlsFromState();
         SGP.renderPreview();

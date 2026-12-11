@@ -68,7 +68,11 @@
   function pushUndo() {
     var snap = snapshot();
     if (snap === null) return;
-    undoStack.push(snap);
+    /* Carry the hasInk flag with the snapshot: undo/redo restore the
+       flag that belonged to that state. Deriving it from stack length
+       (or forcing true on redo) was wrong — e.g. stroke, clear, undo,
+       redo left a blank canvas with Save enabled. */
+    undoStack.push({ data: snap, ink: hasInk });
     if (undoStack.length > MAX_SNAPSHOTS) undoStack.shift();
     redoStack.length = 0;
     updateButtons();
@@ -95,20 +99,20 @@
   SGP.drawUndo = function () {
     if (!undoStack.length) return;
     var cur = snapshot();
-    if (cur !== null) redoStack.push(cur);
+    if (cur !== null) redoStack.push({ data: cur, ink: hasInk });
     var prev = undoStack.pop();
-    restoreSnapshot(prev);
-    hasInk = undoStack.length > 0;
+    restoreSnapshot(prev.data);
+    hasInk = !!prev.ink;
     updateButtons();
   };
 
   SGP.drawRedo = function () {
     if (!redoStack.length) return;
     var cur = snapshot();
-    if (cur !== null) undoStack.push(cur);
+    if (cur !== null) undoStack.push({ data: cur, ink: hasInk });
     var next = redoStack.pop();
-    restoreSnapshot(next);
-    hasInk = true;
+    restoreSnapshot(next.data);
+    hasInk = !!next.ink;
     updateButtons();
   };
 
@@ -241,10 +245,11 @@
     if (sizeInput) {
       penSize = Number(sizeInput.value) || 3;
       var sizeLabel = document.getElementById('pen-size-value');
-      if (sizeLabel) sizeLabel.textContent = penSize + 'px';
+      /* HTML label already has the literal "px" after the span. */
+      if (sizeLabel) sizeLabel.textContent = penSize;
       sizeInput.addEventListener('input', function () {
         penSize = Number(sizeInput.value) || 3;
-        if (sizeLabel) sizeLabel.textContent = penSize + 'px';
+        if (sizeLabel) sizeLabel.textContent = penSize;
       });
     }
 

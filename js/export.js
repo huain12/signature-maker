@@ -320,7 +320,11 @@
         '" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Signature">' +
         bg +
         '<g' + transform + '>' +
-        '<text x="' + x.toFixed(1) + '" y="' + (cy + size * 0.12).toFixed(1) +
+        /* Text y is cy exactly, like the canvas (textBaseline 'middle'):
+           dominant-baseline="middle" already matches it. An extra
+           +0.12*size offset here pushed the text down into the decoration
+           path, so swash/underline struck through the letters. */
+        '<text x="' + x.toFixed(1) + '" y="' + cy.toFixed(1) +
         '" font-family="' + escapeXml(opts.font) + ', cursive" font-size="' + size +
         '" fill="' + escapeXml(opts.color) + '" letter-spacing="' + spacing +
         '" text-anchor="' + anchor + '" dominant-baseline="middle">' +

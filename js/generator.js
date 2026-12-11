@@ -288,6 +288,7 @@
     var remaining = SGP.currentList.length - SGP.shownCount;
     btn.style.display = remaining > 0 ? '' : 'none';
     if (remaining > 0) btn.textContent = 'Load more styles (' + remaining + ' remaining)';
+    else btn.textContent = 'Load more styles';
   };
 
   SGP.applyCategory = function (category) {
