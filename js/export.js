@@ -310,8 +310,11 @@
         ? ' transform="matrix(1 0 ' + skew.toFixed(4) + ' 1 ' + (-skew * cy).toFixed(2) + ' 0)"'
         : '';
 
+      var bgFill = SGP.contrastingBg
+        ? SGP.contrastingBg(opts.color, opts.bgColor || '#ffffff')
+        : (opts.bgColor || '#ffffff');
       var bg = transparent ? '' :
-        '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="' + escapeXml(opts.bgColor || '#ffffff') + '"/>';
+        '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="' + escapeXml(bgFill) + '"/>';
       var deco = decorationPath(opts.decoration, x0, x1, cy + size * 0.38, size, thickness)
         .split('COLOR').join(escapeXml(opts.color));
 

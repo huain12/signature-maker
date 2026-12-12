@@ -111,13 +111,12 @@
   };
 
   /* Dark-mode canvas paper: the default ink (#1a1a2e) is nearly invisible
-     on the dark theme surface, so in dark mode the preview and draw
-     canvases get a light "paper" backdrop (same light checkerboard the
-     preview already uses in light mode). Presentation-only inline style:
-     exported PNG/JPG/SVG bitmaps are drawn on separate canvases and are
-     byte-for-byte unaffected, and the draw-save PNG keeps its transparent
-     background. In light mode the inline styles are cleared so the
-     stylesheet rules apply again. */
+     on the dark theme surface, so the preview and draw canvases sit on
+     light "paper" in both themes. The stylesheet now guarantees this on
+     its own (#preview-canvas / #draw-canvas in style.css); this inline
+     sync is kept as belt-and-braces. Presentation-only: exported
+     PNG/JPG/SVG bitmaps are drawn on separate canvases and are
+     unaffected, and the draw-save PNG keeps its transparent background. */
   function syncCanvasBackgrounds(theme) {
     var preview = document.getElementById('preview-canvas');
     if (preview) {
@@ -215,6 +214,35 @@
   /* attributes set by the caller, incl. any DPR scaling).               */
   /* ------------------------------------------------------------------ */
 
+  /* Relative luminance of a #rgb/#rrggbb color, or null if unparseable. */
+  function luminance(hex) {
+    var m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex || '').trim());
+    if (!m) return null;
+    var h = m[1];
+    if (h.length === 3) h = h.charAt(0) + h.charAt(0) + h.charAt(1) +
+      h.charAt(1) + h.charAt(2) + h.charAt(2);
+    var rgb = [0, 2, 4].map(function (i) {
+      var c = parseInt(h.substr(i, 2), 16) / 255;
+      return (c <= 0.03928) ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+  }
+
+  /* Opaque-export contrast guard: an export must never be dark-on-dark
+     (or light-on-light). The chosen ink color is always respected; if
+     the chosen background is too close to it in luminance, the
+     background flips to white or black, whichever contrasts more. */
+  SGP.contrastingBg = function (ink, bg) {
+    var li = luminance(ink);
+    var lb = luminance(bg);
+    if (li === null || lb === null) return bg || '#ffffff';
+    var ratio = (Math.max(li, lb) + 0.05) / (Math.min(li, lb) + 0.05);
+    if (ratio >= 3) return bg;
+    var onWhite = 1.05 / (li + 0.05);
+    var onBlack = (li + 0.05) / 0.05;
+    return (onWhite >= onBlack) ? '#ffffff' : '#000000';
+  };
+
   SGP.drawSignature = function (ctx, opts) {
     if (!ctx || !opts) return;
     var w = opts.width || 600;
@@ -233,7 +261,7 @@
     ctx.clearRect(0, 0, w, h);
 
     if (!opts.transparent) {
-      ctx.fillStyle = opts.bgColor || '#ffffff';
+      ctx.fillStyle = SGP.contrastingBg(color, opts.bgColor || '#ffffff');
       ctx.fillRect(0, 0, w, h);
     }
 
